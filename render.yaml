@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: insta-bot
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bot.py
+    healthCheckPath: /
+    envVars:
+      - {key: COMPOSIO_API_KEY, sync: false}
+      - {key: COMPOSIO_USER_ID, sync: false}
+      - {key: TELEGRAM_TOKEN, sync: false}
+      - {key: ADMIN_USERNAME, sync: false}
+      - {key: ADMIN_CHAT_ID, sync: false}
+      - {key: AI_BASE_URL, sync: false}
+      - {key: AI_API_KEY, sync: false}
+      - {key: AI_MODEL, sync: false}
+      - {key: AI_IMAGE_MODEL, sync: false}
+      - {key: SYSTEM_PROMPT, sync: false}
+      - {key: CATBOX_USERHASH, sync: false}
